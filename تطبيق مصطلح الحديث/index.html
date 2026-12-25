@@ -98,5 +98,20 @@
     });
   </script>
 
+<!-- زر القائمة ☰ على الهاتف: كان بلا برمجة فلا تفتح القائمة الجانبية -->
+  <script id="jw-menu-js">
+    (function () {
+      var btn = document.getElementById('menu-toggle'), bar = document.getElementById('sidebar');
+      function set(open) { bar.classList.toggle('open', open); btn.setAttribute('aria-expanded', open); }
+      btn.setAttribute('aria-controls', 'sidebar');
+      set(false);
+      document.addEventListener('click', function (e) {
+        if (btn.contains(e.target)) set(!bar.classList.contains('open'));
+        else if (!bar.contains(e.target) || e.target.closest('.nav-btn')) set(false);
+      });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+    })();
+  </script>
+
 </body>
 </html>
