@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>روابط الأخوات | جواهر العلم</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a class="pill" id="jw-home" href="../%D8%A7%D9%84%D8%B5%D9%81%D8%AD%D8%A9%20%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%D8%A9.html" title="العودة إلى الصفحة الرئيسية لجواهر العلم">&#127968; الرئيسية</a><h1>روابط الأخوات</h1></header>
+<main>
+<nav class="tabs" aria-label="صفحات الأخوات"><a href="index.html" aria-current="page">الروابط</a><a href="مشاركات.html">المشاركات والبحوث</a></nav>
+<div id="list"></div>
+</main>
+<script src="data.js"></script>
+<script src="view.js"></script>
+<script>
+groups(document.getElementById('list'), SISTERS.links.filter(l => web(l.url)), 'group',
+  l => row(web(l.url), l.title, l.note, kind(web(l.url))), 'لم تُضف روابط بعد. هكذا ستظهر عند إضافتها:', [
+  ['مثال: مجموعة المتابعة اليومية', 'وصف قصير للمجموعة', 'واتساب'],
+  ['مثال: قناة الدروس', 'وصف قصير للقناة', 'يوتيوب'],
+  ['مثال: موقع مفيد', 'وصف قصير للموقع', 'رابط']]);
+</script>
+</body>
+</html>

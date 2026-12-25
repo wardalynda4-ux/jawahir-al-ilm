@@ -1,0 +1,32 @@
+// فيديوهات الحروف المضمومة على Google Drive: الحرف ← معرّف الملف.
+// تعمل بالإنترنت فقط، ويجب أن يكون الملف مشاركاً بـ«كل من لديه الرابط».
+const TJW_DAMMA_VIDEOS = {
+  'ء': '1zieQYdZghJ_VfLeb2GKB99E6pjZ21-Ur',
+  'ب': '1qSjQzro3nGVcH5Pb89NJjRAmV9YGGaas',
+  'ت': '1JfpYW4uCtOW8N4Do11-gBlmnzA6jClE-',
+  'ث': '1FZX3SEhY2QsGmRLpEc71_pLaIoF_YnWn',
+  'ج': '1dcc7iwnoRHCit6gPjJjJLAi5IuJGLGhC',
+  'ح': '1xZ1qi7LYXbYyJI87KSCi-vmU1IC69jfB',
+  'خ': '10cgXSfssg43iRHRqTZQqukVzAB7twAcY',
+  'د': '1op_pcCiN4FRYAysQtEYxOalRgj7Hzvsu',
+  'ذ': '1GD6ZKFZdmSDWt-uTA63XSNtUCgUq41y9',
+  'ر': '1PHQDn5MTx7EvuOuPVxV0Wee8Atg5UE6A',
+  'ز': '1_JG21vAVYsSCbXcNLUf3QPXx8d2wqBg-',
+  'س': '1qdx2K828WRiigTjqeePCWXz9_R0jYF95',
+  'ش': '1lzEip2N11hjw9Ur4K5vk8-bhgG5q0hMT',
+  'ص': '1AxBKYLG9FKwM-u_xrZ05ZQTBwdc1svDC',
+  'ض': '1h7XROBiLmjccOFjNwC_8-am9UIsEGu3P',
+  'ط': '1WWJGXNlJG6Nuz9VoT1VrS5wdOd9Y6KOS',
+  'ظ': '1meGt8_dF6dOCFFprFQTaMNFHiz-ccuhs',
+  'ع': '1aRiZYiYiJXmJAh78URltlP7Y7tVhBnIY',
+  'غ': '1AhM0kgQM5t-8BGNqobAmZUpl7zWIPuTy',
+  'ف': '1wmGIwzYGG5fBeS6Wk7tT8ij72idsjoia',
+  'ق': '17AUQy5VnG2BMRsrL9mYYmK8DHrhN6abc',
+  'ك': '1ZDMu7RGIGbA8Bg_uC1kGzIdpYn2zVaCT',
+  'ل': '1LPN3ApKFGHLVfR4cQNgJR-1G27ckI4R7',
+  'م': '1OOXU7AExEDkdf8kJUIS1eTvAgkKDdE4t',
+  'ن': '1Z9AOENnkdWhsqedPfqjYDcSNz_iokSDt',
+  'ه': '1DWlR7WqWyLhZ22DQzYeKyyxctStUa1oP',
+  'و': '1O1s4bIQ9QbH1dcHVfaUVhGwexD5AyuvT',
+  'ي': '1ab0p1svTxpA3S0kLK3_VapFHoozEKYVj'
+};

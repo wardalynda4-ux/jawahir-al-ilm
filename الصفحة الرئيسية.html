@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>جواهر العلم</title>
+<meta name="claude:search" content="الصفحة الرئيسية لموقع جواهر العلم، حلقة قرآنية علمية يومية. تعرض في شاشة واحدة عنوان الموقع، وفي الوسط جوهرة ماسية ثلاثية الأبعاد تدور وتنبثق منها أشعة مع بطاقة فائدة اليوم، وعلى الجانبين ست عشرة أيقونة للعلوم الشرعية. ألوان كحلية داكنة مع إطارات ذهبية.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#0a0f1e; --bg2:#111a33; --gold:#c9900a; --gold-l:#e9c46a;
+  --silver:#dfe6ee; --ivory:#fdf4e3; --muted:#a9b3c6;
+  --display:'Aref Ruqaa','Amiri',serif; --text:'Amiri','Traditional Arabic',serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ivory);font:18px/1.6 var(--text);overflow:hidden;position:relative}
+
+/* ---------- background ---------- */
+.bgglow{position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(ellipse 45% 60% at 18% 30%, rgba(201,144,10,.20), transparent 70%),
+    radial-gradient(ellipse 60% 50% at 80% 100%, rgba(37,69,122,.30), transparent 70%)}
+.rays{position:fixed;width:260vmax;height:260vmax;left:18%;top:28%;transform:translate(-50%,-50%);pointer-events:none;z-index:0;
+  background:
+    repeating-conic-gradient(from 0deg, rgba(233,196,106,.16) 0deg 1.4deg, transparent 1.4deg 9deg),
+    repeating-conic-gradient(from 4deg, rgba(223,230,238,.08) 0deg .8deg, transparent .8deg 13deg);
+  -webkit-mask-image:radial-gradient(circle at 50% 50%, #000 0, rgba(0,0,0,.6) 12%, transparent 34%);
+          mask-image:radial-gradient(circle at 50% 50%, #000 0, rgba(0,0,0,.6) 12%, transparent 34%);
+  animation:spin 160s linear infinite}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.sparkles{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.spark{position:absolute;width:var(--s);height:var(--s);border-radius:50%;
+  background:radial-gradient(circle,#fff 0 18%,var(--c) 42%,transparent 72%);
+  animation:twinkle var(--d) ease-in-out infinite;animation-delay:var(--dl)}
+@keyframes twinkle{0%,100%{opacity:.15;transform:scale(.5)}50%{opacity:.8;transform:scale(1.1)}}
+
+/* ---------- one-screen layout: icons | gem + benefit | icons ---------- */
+.page{position:relative;z-index:1;height:100vh;height:100dvh;display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(290px,25%) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);
+  gap:clamp(10px,1.8vh,22px) clamp(12px,1.8vw,28px);padding:clamp(12px,2.2vh,28px) clamp(14px,2.4vw,40px)}
+header{grid-column:1/-1;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px clamp(14px,2vw,30px);
+  padding-bottom:clamp(6px,1.2vh,14px);border-bottom:1px solid rgba(233,196,106,.35)}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(46px,9vh,104px);line-height:1.05;color:var(--gold-l);
+  text-shadow:0 2px 0 #5a3e00,0 0 30px rgba(201,144,10,.45)}
+.tagline{font-family:var(--display);font-size:clamp(24px,4.4vh,50px);line-height:1.2;color:var(--ivory)}
+
+/* 13 tiles each side: 3 rows of 3, then 2 rows of 2 wider tiles (6 tracks) */
+.side{min-height:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(5,minmax(0,1fr));
+  gap:clamp(8px,1.5vh,18px) clamp(6px,.5vw,10px)}
+@media (min-width:901px) and (min-height:541px){
+  .side .item{grid-column:span 2}
+  .side .item:nth-child(n+10){grid-column:span 3}
+  .side .item svg{height:clamp(30px,5.4vh,66px)}
+}
+@media (min-width:901px) and (max-width:1200px){.side .item.live{padding-top:24px}.side .item svg{height:clamp(24px,4.2vh,48px)}.side .item{padding-bottom:3px;gap:2px}.side .nm{font-size:clamp(15px,2.4vh,24px)}}
+.item{--c:#c9900a;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(2px,.8vh,10px);
+  padding:6px 8px;border-radius:14px;cursor:pointer;font:inherit;color:var(--ivory);text-align:center;
+  background:
+    radial-gradient(ellipse 80% 70% at 50% 25%, color-mix(in srgb, var(--c) 26%, transparent), transparent 75%),
+    linear-gradient(180deg,#16203d,#0d1428);
+  border:1.5px solid color-mix(in srgb, var(--c) 55%, var(--gold));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 6px 18px -10px #000;
+  transition:transform .2s,box-shadow .2s,border-color .2s}
+.item:hover{transform:translateY(-3px);border-color:var(--gold-l);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 0 26px -6px var(--c)}
+.item:focus-visible,.next:focus-visible{outline:3px solid var(--silver);outline-offset:3px}
+.item svg{height:clamp(34px,7.2vh,84px);width:auto;flex:none;filter:drop-shadow(0 0 8px color-mix(in srgb, var(--c) 70%, transparent))}
+.nm{font-family:var(--text);font-weight:700;font-size:clamp(17px,2.9vh,32px);line-height:1.15;color:#fff;
+  text-shadow:0 2px 4px rgba(0,0,0,.6)}
+a.item{text-decoration:none}
+.item.live::after{content:'متاح';position:absolute;top:6px;inset-inline-start:8px;font:700 clamp(11px,1.4vh,14px)/1 var(--text);
+  color:#0a0f1e;background:var(--gold-l);border-radius:999px;padding:3px 8px}
+.item.soon{opacity:.62}
+.item.soon:hover{opacity:1}
+.today-date{margin-inline-start:auto;align-self:center;display:flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:2px 14px;
+  padding:6px 22px;border:1.5px solid var(--gold);border-radius:14px;background:linear-gradient(180deg,#16203d,#0d1428);
+  font-size:clamp(18px,2.8vh,27px);line-height:1.5;color:var(--ivory);box-shadow:0 0 22px -8px var(--gold-l)}
+.today-date b{color:var(--gold-l)}
+.today-date .wd{font-weight:700}
+.admin-btn{align-self:center;display:inline-flex;align-items:center;gap:8px;
+  font:700 clamp(16px,2.3vh,22px) var(--text);color:#1a1200;background:linear-gradient(180deg,var(--gold-l),var(--gold));
+  border:0;border-radius:999px;padding:8px 22px;min-height:44px;cursor:pointer;box-shadow:0 0 22px -6px var(--gold-l)}
+.admin-btn:hover{background:var(--gold-l)}
+.admin-btn:focus-visible{outline:3px solid var(--silver);outline-offset:3px}
+.admin-list{display:flex;flex-direction:column;gap:10px;width:100%}
+.admin-list a{display:block;text-decoration:none;color:var(--ivory);font-size:22px;padding:10px 14px;border-radius:10px;
+  border:1.5px solid var(--gold);background:#16203d}
+.admin-list a:hover{border-color:var(--gold-l);background:#1d2a50}
+.admin-list small{display:block;font-size:16px;color:var(--muted)}
+.dlg-go{text-decoration:none;display:inline-flex;align-items:center}
+.item.today{border-color:var(--gold-l);box-shadow:0 0 0 1px var(--gold-l),0 0 30px -6px var(--gold-l)}
+
+/* centre: gem + benefit */
+.center{display:flex;flex-direction:column;min-height:0;gap:clamp(8px,1.6vh,18px)}
+.diamond{position:relative;flex:1;min-height:150px}
+.diamond canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.gem-fallback{position:absolute;left:50%;top:50%;height:70%;transform:translate(-50%,-50%)}
+.diamond.ready .gem-fallback{display:none}
+.glint{position:absolute;width:30px;height:30px;pointer-events:none;background:radial-gradient(circle,#fff 0 18%,transparent 70%);animation:flare 2.8s ease-in-out infinite;z-index:2}
+.glint::before,.glint::after{content:'';position:absolute;left:50%;top:50%;background:#fff;transform:translate(-50%,-50%);border-radius:2px;box-shadow:0 0 6px #fff}
+.glint::before{width:100%;height:2px}.glint::after{width:2px;height:100%}
+.g1{left:30%;top:24%}.g2{right:30%;top:42%;animation-delay:1s}.g3{left:46%;bottom:20%;animation-delay:1.9s}
+@keyframes flare{0%,100%{opacity:0;transform:scale(.3)}50%{opacity:1;transform:scale(1.1)}}
+
+.card{background:linear-gradient(180deg,var(--bg2),#0c1224);border:2px solid var(--gold);border-radius:10px;padding:8px;
+  box-shadow:0 0 0 1px rgba(201,144,10,.25),0 20px 50px -24px rgba(233,196,106,.4)}
+.card-in{border:1px solid rgba(233,196,106,.4);border-radius:6px;padding:clamp(10px,1.8vh,22px) 18px;text-align:center;
+  display:flex;flex-direction:column;align-items:center;gap:clamp(4px,.9vh,10px)}
+.label{font-family:var(--display);font-size:clamp(20px,3vh,30px);color:var(--gold-l)}
+.benefit{font-size:clamp(18px,2.7vh,28px);line-height:1.7;color:var(--ivory)}
+.source{font-size:clamp(14px,1.9vh,18px);color:var(--gold-l);opacity:.9}
+.next{font:700 clamp(15px,2vh,19px) var(--text);color:#1a1200;background:linear-gradient(180deg,var(--gold-l),var(--gold));
+  border:0;border-radius:999px;padding:6px 24px;min-height:40px;cursor:pointer}
+.next:hover{background:var(--gold-l)}
+.foot{text-align:center;font-size:clamp(13px,1.7vh,16px);color:var(--muted)}
+
+/* dialog */
+dialog{margin:auto;background:var(--bg2);color:var(--ivory);border:2px solid var(--gold);border-radius:12px;max-width:460px;width:calc(100% - 40px)}
+dialog::backdrop{background:rgba(5,8,18,.78)}
+.dlg{padding:30px 28px 26px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px}
+.dlg svg{height:90px;width:auto}
+.dlg h2{font-family:var(--display);font-size:38px;color:var(--gold-l)}
+.dlg p{font-size:23px;line-height:1.8}
+
+/* ورد اليوم: نص الآيات بخط المصحف */
+@font-face{font-family:'Amiri Quran Local';src:url('الصفحة الرئيسية/AmiriQuran-arabic.woff2') format('woff2');font-display:swap}
+@font-face { font-family: "KFGQPC Hafs"; src: url("الصفحة الرئيسية/UthmanicHafs-v-3.0.ttf") format("truetype"); font-display: swap; unicode-range: U+0020, U+00A0, U+0610-061A, U+0621-065F, U+0670-0671, U+06D6-06DE, U+06E0-06ED, U+08F0-08F2, U+200C-200F; }
+dialog.wird{max-width:780px;max-height:calc(100dvh - 24px)}
+dialog.wird .dlg{max-height:calc(100dvh - 28px);padding:18px 22px 18px;gap:8px}
+dialog.wird .dlg svg{height:54px}
+dialog.wird .dlg h2{font-size:32px}
+dialog.wird .dlg p{font-size:21px;line-height:1.5}
+.wird-nav{display:none;align-items:center;justify-content:center;gap:10px;width:100%}
+dialog.wird .wird-nav{display:flex}
+.wird-nav button{font:700 20px/1 var(--text);color:var(--gold-l);background:transparent;border:1.5px solid var(--gold);
+  border-radius:999px;min-width:44px;min-height:44px;cursor:pointer}
+.wird-nav button:hover{background:#1d2a50}
+.wird-nav button:disabled{opacity:.35;cursor:default}
+.wird-nav span{font-size:21px;color:var(--gold-l)}
+.ayat{display:none;width:100%;flex:1 1 auto;min-height:120px;overflow:auto;background:#fdf4e3;color:#1b1208;
+  border:1.5px solid var(--gold);border-radius:10px;padding:14px 18px;text-align:justify;text-align-last:center}
+dialog.wird .ayat{display:block}
+.ayat .q{font-family:'KFGQPC Hafs','Amiri Quran Local','Amiri',serif;font-size:26px;line-height:2.25}
+.ayat .num{color:#8a5a00;white-space:nowrap}
+.ayat .ay{cursor:pointer;border-radius:8px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.ayat .ay:hover,.ayat .ay:focus-visible{background:#f4e3bd;outline:none}
+.ayat .tip{font:15px/1.5 var(--text);color:#6b4a10;text-align:center;text-align-last:center}
+dialog.tafsir{max-width:780px;height:min(860px,calc(100dvh - 24px));max-height:none;padding:0;overflow:hidden}
+dialog.tafsir iframe{display:block;width:100%;height:100%;border:0;background:#f9f8fd}
+.ayat .sura{font-family:var(--display);font-size:24px;color:#1a1200;text-align:center;margin:6px 0 4px;padding:4px 10px;
+  border:1.5px solid var(--gold);border-radius:8px;background:#f4e3bd}
+.ayat .basm{text-align:center;text-align-last:center}
+.wird-reset{display:none;font:13px/1.2 var(--text);color:var(--muted);background:transparent;border:1px dashed rgba(201,144,10,.45);
+  border-radius:999px;padding:4px 12px;min-height:28px;cursor:pointer;opacity:.7}
+.wird-reset:hover{opacity:1;color:var(--gold-l)}
+dialog.wird .wird-reset{display:inline-block}
+@media (max-width:600px){.ayat{padding:10px 12px;text-align:center}.ayat .q{font-size:22px}}
+
+/* ---------- smaller screens: allow scrolling ---------- */
+@media (max-width:900px), (max-height:540px){
+  body{overflow:auto}
+  .page{height:auto;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;padding:14px}
+  header{order:-3;justify-content:center;text-align:center}
+  .today-date{margin-inline:auto;flex-basis:100%;max-width:420px}
+  .center{display:contents}
+  .diamond{order:-2;grid-column:1/-1;height:min(44vh,300px);flex:none}
+  .card,.foot{grid-column:1/-1;order:1}
+  .side{display:contents}
+  .side .item{min-height:120px}
+  .nm{font-size:21px}
+  .item svg{height:52px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bgglow" aria-hidden="true"></div>
+<div class="rays" id="rays" aria-hidden="true"></div>
+<div class="sparkles" id="sparkles" aria-hidden="true"></div>
+
+<div class="page">
+  <header>
+    <h1>جواهر العلم</h1>
+    <p class="tagline">معاً للجنة بإذن الله</p>
+    <div class="today-date" id="todayDate" role="status" aria-label="تاريخ اليوم"><span class="wd" id="dDay"></span><b id="dHijri"></b><span id="dGreg"></span></div>
+    <button hidden style="display:none" class="admin-btn" id="adminBtn" type="button">لوحة المشرفة</button>
+  </header>
+
+  <nav class="side" id="sideR" aria-label="العلوم"></nav>
+
+  <section class="center">
+    <div class="diamond" id="gem" aria-hidden="true">
+      <span class="glint g1"></span><span class="glint g2"></span><span class="glint g3"></span>
+      <svg class="gem-fallback" viewBox="0 0 64 56"><polygon points="20,6 44,6 60,20 32,52 4,20" fill="#dfe6ee" stroke="#c9900a"/></svg>
+    </div>
+    <div class="card">
+      <div class="card-in">
+        <div class="label">فائدة اليوم</div>
+        <p class="benefit" id="benefit"></p>
+        <div class="source" id="source"></div>
+        <button class="next" id="nextBtn" type="button">فائدة أخرى</button>
+      </div>
+    </div>
+    <p class="foot">حلقة قرآنية علمية يومية</p>
+  </section>
+
+  <nav class="side" id="sideL" aria-label="العلوم"></nav>
+</div>
+
+<dialog id="dlg">
+  <div class="dlg">
+    <div id="dlgGem"></div>
+    <h2 id="dlgTitle"></h2>
+    <p id="dlgText"></p>
+    <div class="wird-nav"><button id="wirdPrev" type="button" aria-label="الورد السابق">›</button><span id="wirdNo"></span><button id="wirdNext" type="button" aria-label="الورد التالي">‹</button></div>
+    <div class="ayat" id="ayat" lang="ar"></div>
+    <button class="next" id="dlgClose" type="button">إغلاق</button>
+    <button class="wird-reset" id="wirdReset" type="button" title="مسح تقدّم الأوراد والبدء من الورد الأول">↺ إعادة الضبط</button>
+  </div>
+</dialog>
+
+<dialog id="tafsirDlg" class="tafsir" aria-label="تفسير الآية"><iframe id="tafsirFrame" title="تفسير الآية"></iframe></dialog>
+
+<dialog id="adminDlg" aria-labelledby="adminTitle">
+  <div class="dlg">
+    <h2 id="adminTitle">لوحة المشرفة</h2>
+    <div class="admin-list"></div>
+    <button class="next" id="adminClose" type="button">إغلاق</button>
+  </div>
+</dialog>
+
+<script src="الصفحة الرئيسية/quran-hafs.js"></script>
+<script src="أيام الصيام/التطبيق/data/hijri.js"></script>
+<script>
+{
+const SCIENCES = [
+  {n:'ورد اليوم', c:'#e9c46a', special:'page'},
+  {n:'التجويد', c:'#7fb7e0', d:'إتقان مخارج الحروف وصفاتها وأحكام التلاوة.', href:'التجويد/التطبيق/index.html'},
+  {n:'الوقف والابتداء', c:'#5fd3a6', d:'معرفة مواضع الوقف والابتداء الصحيحة في القراءة.', href:'الوقف و الابتداء/التطبيق/index.html'},
+  {n:'الرسم العثماني', c:'#e08a98', d:'قواعد كتابة المصحف بالرسم الذي كُتب به في عهد عثمان رضي الله عنه.', href:'الرسم العثماني/التطبيق/الرسم العثماني نسخة للمراجعة/index.html'},
+  {n:'عد الآي', c:'#f0b429', d:'معرفة عدد آيات السور وأسباب اختلاف العدّ.', href:'عد الاي/التطبيق/index.html'},
+  {n:'التفسير', c:'#6f9ce8', d:'فهم معاني الآيات بالرجوع إلى أقوال المفسرين.', href:'التفسير/التطبيق/index.html'},
+  {n:'علمتني الفاتحة', c:'#8fd18a', d:'فوائد سورة الفاتحة وقراءاتها العشر من كتب أهل العلم.', href:'تطبيق سورة الفاتحة/el fatiha-djawahir.html'},
+  {n:'أسباب النزول', c:'#c3cfdf', d:'الوقائع والأحوال التي نزلت فيها الآيات.', href:'أسباب النزول/التطبيق/index.html'},
+  {n:'المكي والمدني', c:'#5ec8d8', d:'مكان نزول السور وترتيبها ومقاصد كل سورة.', href:'المكي والمدني/التطبيق/index.html'},
+  {n:'فضائل السور', c:'#e8486f', d:'ما ثبت في فضل السور والآيات مع درجة كل حديث.', href:'فضائل السور/التطبيق/index.html'},
+  {n:'النحو', c:'#f08c3a', d:'ضبط إعراب الكلمات وفهم تراكيب الآيات.', href:'النحو/التطبيق/index.html'},
+  {n:'غريب القرآن', c:'#2fb3a8', d:'معاني الكلمات الغريبة في آيات القرآن الكريم.', href:'غريب القرآن/التطبيق/index.html'},
+  {n:'المتشابه اللفظي', c:'#e06fc0', d:'الآيات المتشابهة في ألفاظها والفروق بينها.', href:'المتشابه اللفظي/التطبيق/index.html'},
+  {n:'الهدايات والتدبر', c:'#a9cf62', d:'ما ترشد إليه الآيات من إيمان وعمل وأدب.', href:'الهدايات والتدبر/التطبيق/index.html'},
+  {n:'الناسخ والمنسوخ', c:'#b29cf0', d:'الآيات التي رُفع حكمها أو بُدّل بآية أخرى.', href:'الناسخ و المنسوخ/التطبيق/index.html'},
+  {n:'آيات الأحكام', c:'#ef7b64', d:'الآيات التي تبيّن الأحكام الشرعية في العبادات والمعاملات.', href:'آيات الأحكام/التطبيق/index.html'},
+  {n:'القصص القرآني', c:'#4fc9b0', d:'العبر من قصص الأنبياء والأمم في القرآن.', href:'القصص القرآني/التطبيق/index.html'},
+  {n:'مصطلح الحديث', c:'#a77fe0', d:'قواعد علم الحديث لمعرفة الصحيح من غيره.', href:'تطبيق مصطلح الحديث/index.html'},
+  {n:'الإعراب', c:'#eadfbf', d:'تحليل الكلمة وبيان موقعها ومعناها في الجملة.', href:'إعراب المصحف/التطبيق/index.html'},
+  {n:'أذكار الصباح والمساء', c:'#ffd45c', d:'أذكار اليوم المباركة لتبدأ يومك بنور.', href:'أذكار الصباح والمساء/التطبيق/index.html'},
+  {n:'ورد القراءة', c:'#9bdc8a', d:'ختمة القرآن بخطة تناسبك: لكل يوم صفحاته، مع حفظ مكانك.', href:'ورد القراءة/التطبيق/index.html'},
+  {n:'القراءات العشر', c:'#7fa3e3', d:'الكلمات التي تتميز بها كل قراءة، ملوّنة بلون قارئها.', href:'القراءات العشر/التطبيق/index.html'},
+  {n:'الشاطبية', c:'#d98ae6', d:'متن الشاطبية في القراءات السبع مع الشرح والتلاوة.', href:'shatibiya/app/تطبيق مصحح من كلود/jawahir_shatibiya/index.html'},
+  {n:'أيام الصيام', c:'#9ff2e0', d:'رزنامة هجرية وميلادية بأيام الصيام المستحبة وما لا يُصام.', href:'أيام الصيام/التطبيق/index.html'},
+  {n:'المكتبة', c:'#d19a6a', d:'مراجع وكتب مختارة للقراءة والتعلّم.', href:'المكتبة/التطبيق/reader.html'},
+  {n:'روابط الأخوات', c:'#45cde0', d:'روابط المجموعات والقنوات، ومشاركات الأخوات وبحوثهن.', href:'روابط الأخوات/index.html'}
+];
+const BENEFITS = [
+  {t:'إنما الأعمال بالنيات، وإنما لكل امرئ ما نوى.', s:'متفق عليه'},
+  {t:'خيركم من تعلّم القرآن وعلّمه.', s:'رواه البخاري'},
+  {t:'يُقال لصاحب القرآن: اقرأ وارتقِ ورتّل كما كنتَ ترتّل في الدنيا.', s:'رواه أبو داود والترمذي'},
+  {t:'من سلك طريقاً يلتمس فيه علماً سهّل الله له به طريقاً إلى الجنة.', s:'رواه مسلم'},
+  {t:'وَقُل رَّبِّ زِدْنِي عِلْمًا.', s:'طه: 114'}
+];
+const dayOfYear = () => { const n = new Date(); return Math.floor((n - new Date(n.getFullYear(),0,0)) / 86400000); };
+
+// ── تاريخ اليوم: تقويم أم القرى نفسه الذي في «أيام الصيام»، مع ما ضبطته الأخت هناك لبداية الشهر في بلدها ──
+const H_MONTHS = ['المحرم','صفر','ربيع الأول','ربيع الآخر','جمادى الأولى','جمادى الآخرة','رجب','شعبان','رمضان','شوال','ذو القعدة','ذو الحجة'];
+const G_MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const W_DAYS = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+function hijriText(now){
+  const t = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 864e5;
+  if (typeof HIJRI !== 'undefined') {
+    const N = HIJRI.lens.length, BASE = [HIJRI.first];
+    for (let i = 0; i < N; i++) BASE.push(BASE[i] + 29 + +HIJRI.lens[i]);
+    const S = BASE.slice(), fit = len => Math.max(29, Math.min(30, len));
+    let adj = [];
+    try { adj = JSON.parse(localStorage.getItem('siyam-v1')).adj || []; } catch (e) {}
+    adj.forEach(([m, v]) => {
+      S[m] = BASE[m] + v;
+      for (let k = m + 1; k <= N && S[k] - S[k-1] !== fit(S[k] - S[k-1]); k++) S[k] = S[k-1] + fit(S[k] - S[k-1]);
+      for (let k = m - 1; k >= 0 && S[k+1] - S[k] !== fit(S[k+1] - S[k]); k--) S[k] = S[k+1] - fit(S[k+1] - S[k]);
+    });
+    if (t >= S[0] && t < S[N]) { const i = S.findIndex((x, k) => x <= t && t < S[k+1]); return (t - S[i] + 1) + ' ' + H_MONTHS[i % 12] + ' ' + (HIJRI.y0 + Math.floor(i / 12)) + ' هـ'; }
+  }
+  const p = {}; new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', {day:'numeric', month:'numeric', year:'numeric'}).formatToParts(now).forEach(x => p[x.type] = parseInt(x.value));
+  return p.day + ' ' + H_MONTHS[p.month - 1] + ' ' + p.year + ' هـ';
+}
+function showDate(){
+  const n = new Date();
+  document.getElementById('dDay').textContent = W_DAYS[n.getDay()];
+  document.getElementById('dHijri').textContent = hijriText(n);
+  document.getElementById('dGreg').textContent = n.getDate() + ' ' + G_MONTHS[n.getMonth()] + ' ' + n.getFullYear() + ' م';
+}
+showDate(); setInterval(showDate, 60000);
+
+// faceted gem icon: crown + pavilion, each facet shaded so it reads as a cut stone
+const F = [ // [points, white overlay, black overlay]
+  ['4,20 20,6 18,20', .55, 0], ['20,6 32,20 18,20', .25, 0], ['20,6 44,6 32,20', .7, 0],
+  ['44,6 46,20 32,20', .15, 0], ['44,6 60,20 46,20', 0, .12],
+  ['4,20 18,20 32,52', 0, .05], ['18,20 32,20 32,52', .2, 0], ['32,20 46,20 32,52', 0, .22], ['46,20 60,20 32,52', 0, .38]
+];
+function gem(c){
+  return `<svg viewBox="0 0 64 58" aria-hidden="true">
+    ${F.map(([p,w,b]) => `<polygon points="${p}" fill="${c}"/>` +
+      (w ? `<polygon points="${p}" fill="#fff" opacity="${w}"/>` : '') +
+      (b ? `<polygon points="${p}" fill="#000" opacity="${b}"/>` : '')).join('')}
+    <polygon points="20,6 44,6 60,20 32,52 4,20" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="1.2" stroke-linejoin="round"/>
+    <path d="M4 20H60M20 6 18 20 32 52 46 20 44 6M20 6 32 20 44 6" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width=".7"/>
+    <path d="M54 2l1.4 3.6L59 7l-3.6 1.4L54 12l-1.4-3.6L49 7l3.6-1.4z" fill="#fff"/>
+  </svg>`;
+}
+
+const tile = (s,i) => s.href
+  ? `<a class="item live" href="${encodeURI(s.href)}" style="--c:${s.c}">${gem(s.c)}<span class="nm">${s.n}</span></a>`
+  : `<button class="item${s.special ? ' today' : ' soon'}" type="button" data-i="${i}" style="--c:${s.c}">${gem(s.c)}<span class="nm">${s.n}</span></button>`;
+document.getElementById('sideR').innerHTML = SCIENCES.slice(0,13).map(tile).join('');
+document.getElementById('sideL').innerHTML = SCIENCES.slice(13).map((s,k) => tile(s,k+13)).join('');
+
+let bIdx = dayOfYear() % BENEFITS.length;
+const showBenefit = () => {
+  document.getElementById('benefit').textContent = BENEFITS[bIdx].t;
+  document.getElementById('source').textContent = '— ' + BENEFITS[bIdx].s;
+};
+document.getElementById('nextBtn').addEventListener('click', () => { bIdx = (bIdx + 1) % BENEFITS.length; showBenefit(); });
+showBenefit();
+
+const dlg = document.getElementById('dlg');
+
+// ── ورد اليوم: نص الآيات (التقسيم العام 156 ورداً، البيانات في «الصفحة الرئيسية/quran-hafs.js») ──
+// لتحديد ورد اليوم بالتاريخ: ضعي تاريخ بدء الحلقة (الورد 1) مثل '2027-01-01'.
+// null = نفس ورد اليوم في تطبيق التجويد (أول ورد لم يُعلَّم «تم»)، وإلا الورد 1.
+const WIRD_START_DATE = null;
+const AR_DIGITS = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+const BASMALA = 'بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ';
+const hasQuran = () => typeof QURAN_TEXT !== 'undefined' && typeof QURAN_WIRDS !== 'undefined';
+function todayWird(){
+  const last = hasQuran() ? QURAN_WIRDS.length - 1 : 155;
+  if (WIRD_START_DATE) {
+    const days = Math.floor((Date.now() - new Date(WIRD_START_DATE + 'T00:00:00')) / 86400000);
+    return Math.max(1, Math.min(last, days + 1));
+  }
+  try {
+    const p = JSON.parse(localStorage.getItem('tajweed_progress') || '{}');
+    for (let w = 1; w <= last; w++) if (!p[w]) return w;
+    return last;
+  } catch (e) { return 1; }
+}
+let wirdShown = 1;
+function wirdLabel(parts){
+  const nm = i => QURAN_SURAH_NAMES[i - 1];
+  if (parts.length === 1) { const [s,f,t] = parts[0]; return 'سورة ' + nm(s) + ' · الآيات ' + AR_DIGITS(f) + '–' + AR_DIGITS(t); }
+  const a = parts[0], z = parts[parts.length - 1];
+  return nm(a[0]) + ' ' + AR_DIGITS(a[1]) + ' – ' + nm(z[0]) + ' ' + AR_DIGITS(z[2]);
+}
+function showWird(w){
+  const box = document.getElementById('ayat');
+  if (!hasQuran()) { document.getElementById('dlgText').textContent = 'تعذّر تحميل نص المصحف (الملف «الصفحة الرئيسية/quran-hafs.js»).'; box.textContent = ''; return; }
+  wirdShown = w;
+  const parts = QURAN_WIRDS[w];
+  document.getElementById('dlgText').textContent = wirdLabel(parts);
+  document.getElementById('wirdNo').textContent = 'الورد ' + AR_DIGITS(w) + (w === todayWird() ? ' (ورد اليوم)' : '');
+  document.getElementById('wirdPrev').disabled = w <= 1;
+  document.getElementById('wirdNext').disabled = w >= QURAN_WIRDS.length - 1;
+  box.innerHTML = '<div class="tip">اضغطي على الآية ليظهر تفسيرها</div>';
+  for (const [s,f,t] of parts) {
+    if (f === 1) {
+      const h = document.createElement('div'); h.className = 'sura'; h.textContent = 'سورة ' + QURAN_SURAH_NAMES[s - 1]; box.appendChild(h);
+      if (s !== 1 && s !== 9) { const b = document.createElement('div'); b.className = 'q basm'; b.textContent = BASMALA; box.appendChild(b); }
+    }
+    const p = document.createElement('div'); p.className = 'q';
+    for (let a = f; a <= t; a++) {
+      const v = document.createElement('span'); v.className = 'ay'; v.dataset.ref = s + ':' + a; v.tabIndex = 0; v.setAttribute('role', 'button');
+      v.appendChild(document.createTextNode(QURAN_TEXT[s - 1][a - 1] + '\u00A0'));
+      const n = document.createElement('span'); n.className = 'num'; n.textContent = '\u06DD' + AR_DIGITS(a); v.appendChild(n);
+      p.appendChild(v);
+      p.appendChild(document.createTextNode(' '));
+    }
+    box.appendChild(p);
+  }
+  box.scrollTop = 0;
+}
+document.getElementById('wirdPrev').addEventListener('click', () => showWird(wirdShown - 1));
+document.getElementById('wirdNext').addEventListener('click', () => showWird(wirdShown + 1));
+// الضغط على الآية يفتح تفسيرها من تطبيق التفسير (السعدي) فوق نافذة الورد
+const tafsirDlg = document.getElementById('tafsirDlg');
+function openTafsir(e){
+  const v = e.target.closest('.ay'); if (!v) return;
+  if (e.type === 'keydown') { if (e.key !== 'Enter' && e.key !== ' ') return; e.preventDefault(); }
+  document.getElementById('tafsirFrame').src = encodeURI('التفسير/التطبيق/index.html') + '?embed#' + v.dataset.ref;
+  tafsirDlg.showModal();
+}
+document.getElementById('ayat').addEventListener('click', openTafsir);
+document.getElementById('ayat').addEventListener('keydown', openTafsir);
+tafsirDlg.addEventListener('click', e => { if (e.target === tafsirDlg) tafsirDlg.close(); });
+window.addEventListener('message', e => { if (e.data === 'tafseer-close' && e.source === document.getElementById('tafsirFrame').contentWindow) tafsirDlg.close(); });
+// إعادة الضبط: يمسح تقدّم التجويد (tajweed_progress) فيبدأ ورد اليوم من الورد الأول
+document.getElementById('wirdReset').addEventListener('click', () => {
+  if (!confirm('هل تريدين مسح تقدّم الأوراد والبدء من الورد الأول؟')) return;
+  try { localStorage.removeItem('tajweed_progress'); } catch (e) {}
+  showWird(todayWird());
+});
+
+document.querySelector('.page').addEventListener('click', e => {
+  const b = e.target.closest('button.item'); if (!b) return;
+  const s = SCIENCES[+b.dataset.i];
+  document.getElementById('dlgGem').innerHTML = gem(s.c);
+  document.getElementById('dlgTitle').textContent = s.n;
+  dlg.classList.toggle('wird', !!s.special);
+  if (s.special) showWird(todayWird());
+  else document.getElementById('dlgText').textContent = s.d + ' (تطبيقه قريبًا بإذن الله)';
+  dlg.showModal();
+});
+document.getElementById('dlgClose').addEventListener('click', () => dlg.close());
+dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+
+const adminDlg = document.getElementById('adminDlg');
+adminDlg.querySelectorAll('a').forEach(a => a.href = encodeURI(a.getAttribute('href')));
+document.getElementById('adminBtn').addEventListener('click', () => adminDlg.showModal());
+document.getElementById('adminClose').addEventListener('click', () => adminDlg.close());
+adminDlg.addEventListener('click', e => { if (e.target === adminDlg) adminDlg.close(); });
+
+const sp = document.getElementById('sparkles');
+const pal = ['#ffffff','#e9c46a','#dfe6ee','#c9900a'];
+for (let i = 0; i < 34; i++){
+  const el = document.createElement('i');
+  el.className = 'spark';
+  el.style.cssText = `left:${(i*37)%100}%;top:${(i*53+11)%100}%;--s:${5+(i%4)*3}px;--c:${pal[i%4]};--d:${4+(i%4)*1.5}s;--dl:${(i%7)*.6}s`;
+  sp.appendChild(el);
+}
+
+// keep the rays centred on the gem wherever the layout puts it
+const host = document.getElementById('gem'), rays = document.getElementById('rays');
+const placeRays = () => {
+  const r = host.getBoundingClientRect();
+  rays.style.left = (r.left + r.width / 2) + 'px';
+  rays.style.top = (r.top + r.height / 2) + 'px';
+};
+const rayObs = new ResizeObserver(placeRays); rayObs.observe(host);
+window.addEventListener('scroll', placeRays, {passive:true});
+}
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const host = document.getElementById('gem');
+if (window.THREE && host) {
+  const T = THREE;
+  const renderer = new T.WebGLRenderer({antialias:true, alpha:true});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  host.appendChild(renderer.domElement);
+
+  // studio: black room, bright white softboxes, warm gold panels and small rainbow strips for "fire"
+  const env = new T.Scene();
+  env.background = new T.Color(0x3a4560);
+  const panel = (w, h, x, y, z, col) => {
+    const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({color:col, side:T.DoubleSide}));
+    m.position.set(x, y, z); m.lookAt(0, 0, 0); env.add(m);
+  };
+  panel(10, 10, 0, 9, 0, 0xffffff);
+  panel(8, 3, 0, -8, 0, 0xc9900a);
+  for (let i = 0; i < 18; i++) {                 // ring of bright and dim strips = crisp facet contrast
+    const a = i / 18 * Math.PI * 2;
+    panel(1.6, 10, Math.cos(a) * 8, 0, Math.sin(a) * 8, i % 3 === 2 ? 0xe9c46a : i % 2 ? 0xffffff : 0xaab6cc);
+  }
+  const fire = [0xff3b3b, 0xffa53b, 0xfff23b, 0x3bff7a, 0x3bc8ff, 0x9a5bff];
+  for (let i = 0; i < 30; i++) {
+    const a = (i + .5) / 30 * Math.PI * 2, y = ((i * 7) % 11) - 5;
+    panel(.9, .9, Math.cos(a) * 7.5, y, Math.sin(a) * 7.5, fire[i % fire.length]);
+  }
+  const cubeTarget = mapping => {
+    const rt = new T.WebGLCubeRenderTarget(256, {generateMipmaps:false});
+    rt.texture.mapping = mapping;
+    new T.CubeCamera(.1, 50, rt).update(renderer, env);
+    return rt.texture;
+  };
+  const reflectMap = cubeTarget(T.CubeReflectionMapping);
+  const refractMap = cubeTarget(T.CubeRefractionMapping);
+
+  // round brilliant cut: table, 8 stars, 8 bezel kites, 16 upper girdle, girdle, 8 pavilion mains, 16 lower girdle
+  const at = (k, n, r, y) => { const t = k / n * Math.PI * 2; return new T.Vector3(Math.cos(t) * r, y, Math.sin(t) * r); };
+  const TOP = .38, GU = .03, GL = -.03, CUL = -.9;
+  const Tb = [], B = [], Gu = [], Gl = [], M = [];
+  for (let i = 0; i < 8; i++) { Tb.push(at(i + .5, 8, .54, TOP)); B.push(at(i + 1, 8, .8, .18)); M.push(at(i + .5, 8, .3, GL + (CUL - GL) * .7)); }
+  for (let k = 0; k < 16; k++) { Gu.push(at(k, 16, 1, GU)); Gl.push(at(k, 16, 1, GL)); }
+  const C = new T.Vector3(0, CUL, 0), P = new T.Vector3(0, TOP, 0);
+  const tris = [], tri = (a, b, c) => tris.push(a, c, b);
+  for (let i = 0; i < 8; i++) {
+    const j = (i + 1) % 8, h = (i + 7) % 8;
+    tri(P, Tb[i], Tb[j]);                               // table
+    tri(Tb[i], Tb[j], B[i]);                            // star
+    tri(Tb[i], B[h], Gu[2*i+1]); tri(Tb[i], Gu[2*i+1], B[i]);   // bezel kite
+    tri(B[i], Gu[2*i+1], Gu[(2*i+2)%16]); tri(B[i], Gu[(2*i+2)%16], Gu[(2*i+3)%16]); // upper girdle
+    tri(C, Gl[2*i], M[h]); tri(C, M[i], Gl[2*i]);       // pavilion main
+    tri(M[i], Gl[(2*i+1)%16], Gl[2*i]); tri(M[i], Gl[(2*i+2)%16], Gl[(2*i+1)%16]); // lower girdle
+  }
+  for (let k = 0; k < 16; k++) { const k1 = (k + 1) % 16; tri(Gu[k], Gl[k], Gl[k1]); tri(Gu[k], Gl[k1], Gu[k1]); }
+  const pos = new Float32Array(tris.length * 3);
+  tris.forEach((v, i) => pos.set([v.x, v.y, v.z], i * 3));
+  const geo = new T.BufferGeometry();
+  geo.setAttribute('position', new T.BufferAttribute(pos, 3));
+  geo.computeVertexNormals();
+
+  // inside: light bending through the stone; outside: mirror-like facets
+  const inner = new T.Mesh(geo, new T.MeshBasicMaterial({envMap:refractMap, refractionRatio:.41, side:T.BackSide, color:0xf4f7ff}));
+  const outer = new T.Mesh(geo, new T.MeshPhongMaterial({
+    color:0x000000, specular:0xffffff, shininess:240, envMap:reflectMap, reflectivity:.6,
+    combine:T.AddOperation, flatShading:true, transparent:true, blending:T.AdditiveBlending, depthWrite:false
+  }));
+  const edges = new T.LineSegments(new T.EdgesGeometry(geo, 8), new T.LineBasicMaterial({color:0xffffff, transparent:true, opacity:.18}));
+  const stone = new T.Group(); stone.add(inner, outer, edges);
+
+  const scene = new T.Scene(); scene.add(stone);
+  scene.add(new T.AmbientLight(0xffffff, .3));
+  const key = new T.DirectionalLight(0xffffff, 1.2); key.position.set(2, 5, 4); scene.add(key);
+  const warm = new T.PointLight(0xffd78a, 1.6, 20); warm.position.set(-3, 2, 3); scene.add(warm);
+  const sweep = new T.PointLight(0xffffff, 2.4, 14); scene.add(sweep);
+  const cam = new T.PerspectiveCamera(30, 1, .1, 100);
+
+  const fit = () => {
+    const w = host.clientWidth || 300, h = host.clientHeight || 300;
+    renderer.setSize(w, h, false);
+    cam.aspect = w / h;
+    const tn = Math.tan(T.MathUtils.degToRad(cam.fov / 2));
+    const need = 1.2 * Math.max(1.3 / tn, 1.25 / (tn * cam.aspect));
+    cam.position.set(0, need * .32, need);
+    cam.lookAt(0, -.15, 0);
+    cam.updateProjectionMatrix();
+  };
+  const fitObs = new ResizeObserver(fit); fitObs.observe(host); fit();
+
+  host.classList.add('ready');
+  const still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  stone.rotation.x = .12;
+  const tick = t => {
+    const a = t * .0008;
+    sweep.position.set(Math.cos(a) * 4, 2 + Math.sin(a * .7), 3 + Math.sin(a) * 1.5);
+    if (!still) {
+      stone.rotation.y = t * .00045;
+      stone.position.y = Math.sin(t * .0011) * .06;
+    }
+    renderer.render(scene, cam);
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+}
+</script>
+</body>
+</html>

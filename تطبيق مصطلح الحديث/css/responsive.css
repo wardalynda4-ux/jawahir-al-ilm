@@ -1,0 +1,153 @@
+/* ============================================
+   التنسيقات المتجاوبة — الهاتف والتابلت
+   ============================================ */
+
+@media (max-width: 1024px) {
+  .main-content {
+    margin-right: 0;
+  }
+
+  .sidebar {
+    transform: translateX(100%);
+    box-shadow: var(--shadow-lg);
+    width: 280px;
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+}
+
+@media (max-width: 768px) {
+  .header-container {
+    padding: 0.75rem 1rem;
+  }
+
+  .app-title {
+    font-size: 1.1rem;
+  }
+
+  .container {
+    padding: 0 1rem;
+  }
+
+  .section {
+    padding: 1.5rem 0;
+  }
+
+  .hero {
+    padding: 2rem 1.25rem;
+  }
+
+  .hero-title {
+    font-size: 1.4rem;
+  }
+
+  .hero-subtitle {
+    font-size: 0.95rem;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+  }
+
+  .stat-card {
+    padding: 1rem;
+  }
+
+  .stat-icon {
+    font-size: 1.5rem;
+  }
+
+  .stat-value {
+    font-size: 1.5rem;
+  }
+
+  .stat-label {
+    font-size: 0.8rem;
+  }
+
+  .actions-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .units-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dictionary-container {
+    grid-template-columns: 1fr;
+  }
+
+  .sources-container {
+    grid-template-columns: 1fr;
+  }
+
+  .section-title {
+    font-size: 1.3rem;
+  }
+
+  .section-subtitle {
+    font-size: 0.9rem;
+  }
+
+  .modal-content {
+    padding: 1.5rem;
+  }
+
+  .term-detail h2 {
+    font-size: 1.3rem;
+  }
+
+  .level-header {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-title {
+    font-size: 1.2rem;
+  }
+
+  .filters {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-bottom: 0.5rem;
+  }
+
+  .filter-btn {
+    white-space: nowrap;
+  }
+}
+
+/* ============================================
+   الطباعة
+   ============================================ */
+@media print {
+  .app-header,
+  .sidebar,
+  .app-footer,
+  .menu-toggle,
+  .btn-icon,
+  .modal-close {
+    display: none;
+  }
+
+  .main-content {
+    margin-right: 0;
+  }
+
+  .section {
+    display: block !important;
+  }
+}

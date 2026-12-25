@@ -1,0 +1,32 @@
+// فيديوهات الحروف المكسورة على Google Drive: الحرف ← معرّف الملف.
+// تعمل بالإنترنت فقط، ويجب أن يكون الملف مشاركاً بـ«كل من لديه الرابط».
+const TJW_KASRA_VIDEOS = {
+  'ء': '1op9N0gsToNyEcV0eNdHuUZ8z6OHfBaGJ',
+  'ب': '1sx2MBDLyrA8ns4qeoVROP7iVloTGwk33',
+  'ت': '108Zy3KuEeRJ2hnsYQPG2KD2N4RfF5ZPm',
+  'ث': '1PxLO0XDA3wMi2MBOivS1BcbDDOGe7N3_',
+  'ج': '10WQg5N3iD1jEy4kq7JjyyaUvFEl25PwJ',
+  'ح': '1MJtBp4bHQ1PEWScqxX0xjdz_TZsI7aPK',
+  'خ': '1vK36CI2PZfEUNvx4_p4WFiUPdrXZOLM9',
+  'د': '1r6yxk-k_IbRG6w7qN4T6rnJCTtGbEoJu',
+  'ذ': '1Ej5t8hkkAeBpgyMX7mI4qqSs1OcjQSpj',
+  'ر': '1Mx8fPGcKH22YU2xOV7DMW1JpnnUze0xV',
+  'ز': '1gAVNPW_RoqWqbNoNyCRasuSUUb_4rz2m',
+  'س': '1eW7opeosGFnaTClry3aCUVF6hJjfogNa',
+  'ش': '17B_A8mlFQrR11105g18q8ho2xbqd1LCH',
+  'ص': '1sm7nWbEJty-FobizIAg4F9qITXK4ogUW',
+  'ض': '1L95oTJ40zFhjUpYsKhK1xn3JU660Mia3',
+  'ط': '1NuA6kDHdt1kL8IJ4K9U8KeoWE5myF3jZ',
+  'ظ': '1ho5Mh7YC3W9VlK8EHQZz4CqXM3RbRVmE',
+  'ع': '1wfxZkKeZ9ZwkaOI-ANHMnWicR7vZxo5t',
+  'غ': '1rx1R0LHYKmelT9MC353YPRM0spaV9SBJ',
+  'ف': '1cFiZkkIpGvSkUgQrwoQshADTKYfAmDnp',
+  'ق': '1Lmq8RYSshyBchfVt2T7Y2aIaAODruj_l',
+  'ك': '1O6sD7fjjR_uDkXoNErvQoIdb6zwX7I99',
+  'ل': '1TV0i8RmpjZg7bXADr2zWu-qb0PvqrLAi',
+  'م': '1cWiMtnPJ5qa7-wNq0OR52gScwE_xFclB',
+  'ن': '1l4dAv1RWnWsjnLD_20gZ5KOavL03NQNf',
+  'ه': '1W26oms_gGKvI9UpOw5fwx-HDhFpKOzqy',
+  'و': '1H3V8Fq6z7ydBk-4aQyXMFGoIZC-Bz7Z1',
+  'ي': '16DwtW6Al2ukQEO12WN5_OVSlXzkOXmGr'
+};

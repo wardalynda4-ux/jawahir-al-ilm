@@ -1,0 +1,114 @@
+/* دروس المستوى الثاني: الصفحات، بطاقات الأمثلة، نافذة إعراب الكلمة. يُحمَّل بعد jewel.css */
+@font-face { font-family: "Uthmanic"; src: url("fonts/UthmanicHafs-v-3.0.ttf") format("truetype"); font-display: swap; }
+
+.s2 { --raf: #b3400a; --raf-b: #ffe9dc; --nasb: #0b6b62; --nasb-b: #dcf5f0; --jarr: #1c4f9c; --jarr-b: #e2edff; --jazm: #7426a8; --jazm-b: #f3e6ff; --mabni: #7d5400; --mabni-b: #fff1c9;
+  --fire: linear-gradient(120deg, #8f2f05, #d4500f 55%, #ef8a1f); --ruby: #a3164f; }
+.s2.pages { padding-bottom: 92px; }
+.s2 [hidden] { display: none; }
+.s2 .c-raf { --c: var(--raf); --cb: var(--raf-b); }
+.s2 .c-nasb { --c: var(--nasb); --cb: var(--nasb-b); }
+.s2 .c-jarr { --c: var(--jarr); --cb: var(--jarr-b); }
+.s2 .c-jazm { --c: var(--jazm); --cb: var(--jazm-b); }
+.s2 .c-mabni { --c: var(--mabni); --cb: var(--mabni-b); }
+.s2 .c-none { --c: #5b4638; --cb: #f6ebe3; }
+
+/* ── شريط التقدم والفهرس ── */
+.s2-bar { background: #fff; border: 1.5px solid #f3c79f; border-radius: 18px; padding: 12px 14px; margin: 14px 0; box-shadow: 0 4px 14px var(--j-shadow-s); }
+.s2-now { font-size: 1rem; color: var(--j-deep); margin-bottom: 8px; }
+.s2-track { display: flex; gap: 3px; margin-bottom: 12px; }
+.s2-track i { flex: 1; height: 9px; border-radius: 9px; background: #f8dfcb; }
+.s2-track .past { background: #f0a22e; }
+.s2-track .on { background: #c8440a; }
+.s2-barrow { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; }
+.s2-bar button { font: inherit; font-weight: 700; cursor: pointer; color: var(--j-deep); }
+.s2-ixbtn { min-height: 44px; padding: 6px 16px; border-radius: 999px; border: 1.5px solid #e9a94a; background: #fff6df; }
+.s2-ixbtn::after { content: " ▾"; }
+.s2-ixbtn[aria-expanded="true"]::after { content: " ▴"; }
+.s2-view { display: flex; border: 1.5px solid #e9a94a; border-radius: 999px; overflow: hidden; background: #fff; }
+.s2-view button { min-height: 44px; padding: 6px 14px; border: 0; background: none; }
+.s2-view button[aria-pressed="true"] { background: #c8440a; color: #fff; }
+.s2-index { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 4px 10px; }
+.s2-index button { width: 100%; min-height: 44px; padding: 6px 12px; text-align: right; border: 0; border-radius: 10px; background: #fdf4ec; line-height: 1.6; }
+.s2-index .on button { background: #ffd9b0; }
+
+/* ── عناوين ── */
+.s2-title { display: flex; align-items: center; gap: 12px; margin: 18px 0 16px; padding: 14px 16px; border-radius: 18px; background: var(--fire); color: #fff; font-size: 1.4rem; line-height: 1.5; text-shadow: 0 1px 3px rgba(80,20,0,.55); box-shadow: 0 6px 16px var(--j-shadow); outline: none; }
+.k-drill .s2-title { background: linear-gradient(120deg, #064d48, #0c7f73 60%, #17a08f); }
+.s2-n { flex: none; min-width: 42px; height: 42px; padding: 0 6px; border-radius: 21px; display: grid; place-items: center; background: #ffd873; color: #6e2d07; font-size: 1.2rem; text-shadow: none; }
+.sr { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.s2-h1 { margin: 26px 0 12px; font-size: 1.3rem; line-height: 1.6; color: #a83605; border-bottom: 4px solid #f5b13d; padding-bottom: 4px; width: fit-content; }
+.k-drill .s2-h1 { color: #0b6b62; border-color: #2bb5a2; }
+.s2-h2 { display: flex; gap: 10px; align-items: flex-start; margin: 22px 0 10px; font-size: 1.14rem; font-weight: 700; line-height: 1.8; color: var(--h); }
+.s2-h2.long { font-weight: 400; font-size: 1.06rem; line-height: 2; color: var(--text); }
+.hue0 { --h: #b3400a; }
+.hue1 { --h: var(--ruby); }
+.hue2 { --h: #7d5400; }
+.s2-num { flex: none; min-width: 32px; height: 32px; padding: 0 6px; border-radius: 16px; display: inline-grid; place-items: center; background: var(--h, #b3400a); color: #fff; font-size: 1rem; font-weight: 700; line-height: 1; margin-top: 2px; }
+
+/* ── الشرح ── */
+.s2-p { font-size: 1.06rem; line-height: 2.05; margin: 0 2px 12px; }
+.s2-li { display: flex; gap: 10px; align-items: flex-start; font-size: 1.06rem; line-height: 2; margin: 0 2px 10px; }
+.s2-dot { flex: none; width: 11px; height: 11px; margin-top: 12px; border-radius: 3px; transform: rotate(45deg); background: linear-gradient(135deg, #ffc64d, #dd5a10); }
+.s2-x { background: #fff; border: 1.5px solid #a9dfd6; border-radius: 14px; padding: 10px 12px; margin-inline: 0; --h: #0b6b62; }
+.s2-note { background: #fff4d2; border: 1.5px solid #f0c04e; border-radius: 14px; padding: 12px 15px; margin: 0 0 14px; font-size: 1.02rem; line-height: 2; }
+.s2-hint { width: fit-content; margin: 0 0 14px; padding: 6px 14px; border-radius: 999px; background: #e2edff; color: #1c4f9c; font-size: .98rem; font-weight: 700; line-height: 1.7; }
+
+/* ── المثال ── */
+.s2-ex { position: relative; background: #fff; border: 1.5px solid #f5cda9; border-radius: 18px; padding: 14px; margin: 0 0 14px; box-shadow: 0 4px 12px var(--j-shadow-s); --h: #dd5a10; }
+.s2-ex > .s2-num { float: right; margin-inline-end: 10px; }
+.s2-sent { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 6px; }
+.s2-sent.plain { display: block; text-align: center; font-size: 1.3rem; font-weight: 700; line-height: 2; color: #8f2f05; }
+.s2-w { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 4px 5px; }
+.s2-wt { font-size: 1.35rem; font-weight: 700; line-height: 1.8; color: var(--c, var(--text)); }
+.s2-w[class*="c-"] { background: var(--cb); border-radius: 12px; border-bottom: 5px solid var(--c); padding: 4px 11px 5px; }
+.s2-w small { font-size: .88rem; font-weight: 700; color: var(--c); line-height: 1.5; }
+.s2-rows { display: grid; gap: 7px; margin-top: 13px; }
+.s2-row { display: grid; grid-template-columns: minmax(64px, auto) 1fr; gap: 11px; align-items: start; }
+.s2-row b { max-width: 38vw; justify-self: start; padding: 2px 11px; border-radius: 10px; background: var(--cb); color: var(--c); font-size: 1.08rem; line-height: 1.8; overflow-wrap: anywhere; }
+.s2-row span:not(.aw) { font-size: 1.02rem; line-height: 1.95; padding-top: 2px; }
+.s2-in { font-size: 1.02rem; line-height: 1.95; margin-top: 8px; padding-inline-start: 12px; border-inline-start: 4px solid var(--c, #f5b13d); }
+.s2-rows .s2-in { margin-top: 0; }
+.s2-verse { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 26px; font-size: 1.25rem; font-weight: 700; line-height: 2.1; color: #8f2f05; text-align: center; }
+.s2-verse i { font-style: normal; color: #e08a2c; }
+.s2-legend { display: flex; flex-wrap: wrap; gap: 6px 8px; justify-content: center; margin: 4px 0 14px; }
+.s2-legend span { padding: 2px 12px; border-radius: 999px; background: var(--cb); color: var(--c); font-size: .9rem; font-weight: 700; }
+
+/* ── كلمات الآيات ── */
+.aw { cursor: pointer; border-radius: 5px; text-decoration: underline dotted #1c6fd6 2px; text-underline-offset: 7px; -webkit-tap-highlight-color: transparent; }
+.aw:hover { background: #e2edff; }
+.aw.on { background: #1c4f9c; color: #fff; text-decoration: none; box-shadow: 0 0 0 3px #1c4f9c; }
+.aw-pop { position: absolute; z-index: 120; width: min(380px, calc(100vw - 16px)); display: flex; flex-direction: column; background: #fff; border: 2px solid #1c4f9c; border-radius: 18px; box-shadow: 0 12px 34px rgba(16,40,90,.32); outline: none; }
+.aw-pop::before { content: ""; position: absolute; top: -9px; left: clamp(16px, var(--tip, 50%), calc(100% - 16px)); width: 14px; height: 14px; margin-left: -7px; background: #e2edff; border: 2px solid #1c4f9c; border-width: 2px 0 0 2px; transform: rotate(45deg); }
+.aw-pop.up::before { top: auto; bottom: -9px; background: #fff; border-width: 0 2px 2px 0; }
+.aw-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 6px 14px 8px; background: #e2edff; border-radius: 16px 16px 0 0; }
+.aw-word { font-family: "Uthmanic", "Naskh", serif; font-size: 1.85rem; line-height: 1.7; color: #143c78; }
+.aw-ref { font-size: .92rem; color: #33507c; }
+.aw-pop button { font: inherit; font-weight: 700; cursor: pointer; }
+.aw-x { flex: none; width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid #9dbbe8; background: #fff; color: #143c78; font-size: 1.5rem !important; line-height: 1; }
+.aw-body { overflow-y: auto; padding: 10px 14px; min-height: 60px; overscroll-behavior: contain; }
+.aw-part { margin-bottom: 10px; }
+.aw-label { font-size: .92rem; font-weight: 700; color: #b3400a; line-height: 1.7; }
+summary.aw-label { cursor: pointer; padding: 8px 0; }
+.aw-text { white-space: pre-line; font-size: 1.06rem; line-height: 1.95; }
+.aw-text sup { color: #b3400a; font-weight: 700; padding: 0 2px; }
+.aw-notes { font-size: .95rem; line-height: 1.8; background: #fff4d2; border-radius: 10px; padding: 6px 11px; margin-bottom: 10px; }
+.aw-src { font-size: .88rem; line-height: 1.7; color: var(--muted); }
+.aw-foot { display: flex; gap: 8px; padding: 8px 12px; border-top: 1px solid #d5e2f7; }
+.aw-foot button { flex: 1; min-height: 44px; border-radius: 12px; border: 1.5px solid #9dbbe8; background: #fff; color: #143c78; }
+.aw-foot button:disabled { opacity: .4; cursor: default; }
+
+/* ── السابق والتالي ── */
+.s2-nav { position: fixed; inset: auto 0 0; z-index: 90; display: flex; gap: 10px; max-width: 640px; margin: 0 auto; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: rgba(255,250,246,.97); border-top: 2px solid #f0b75c; box-shadow: 0 -4px 16px var(--j-shadow-s); }
+.s2-nav button { min-height: 56px; border-radius: 16px; font: inherit; font-weight: 700; font-size: 1.1rem; cursor: pointer; }
+.s2-prev { flex: 0 0 32%; background: #fff; color: var(--j-deep); border: 2px solid #e9a94a; }
+.s2-prev:disabled { opacity: .4; cursor: default; }
+.s2-next { flex: 1; min-width: 0; border: 0; background: var(--fire); color: #fff; line-height: 1.4; text-shadow: 0 1px 2px rgba(80,20,0,.6); }
+.s2-next small { display: block; font-size: .88rem; font-weight: 400; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 10px; }
+
+.s2.one .s2-step { scroll-margin-top: 90px; }
+.s2 button:focus-visible, .aw:focus-visible, .aw-pop button:focus-visible, .aw-pop summary:focus-visible { outline: 3px solid #1c6fd6; outline-offset: 2px; }
+@media (max-width: 480px) {
+  .s2-title { font-size: 1.22rem; padding: 12px; }
+  .s2-view button { padding: 6px 11px; }
+  .s2-ixbtn { padding: 6px 12px; }
+}

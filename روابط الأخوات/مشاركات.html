@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مشاركات الأخوات وبحوثهن | جواهر العلم</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a class="pill" id="jw-home" href="../%D8%A7%D9%84%D8%B5%D9%81%D8%AD%D8%A9%20%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%D8%A9.html" title="العودة إلى الصفحة الرئيسية لجواهر العلم">&#127968; الرئيسية</a><h1>مشاركات الأخوات وبحوثهن</h1></header>
+<main>
+<nav class="tabs" aria-label="صفحات الأخوات"><a href="index.html">الروابط</a><a href="مشاركات.html" aria-current="page">المشاركات والبحوث</a></nav>
+<section class="tg"><h2>قناة تيليغرام</h2><p>المشاركات اليومية للأخوات تكون في قناتنا على تيليغرام.</p><a class="pill" id="tgLink" target="_blank" rel="noopener" hidden>انضمي للقناة</a><p class="note" id="tgSoon">سيظهر زر الانضمام هنا عند إضافة رابط القناة.</p></section>
+<h2>بحوث ومواد مختارة</h2>
+<div id="list"></div>
+</main>
+<script src="data.js"></script>
+<script src="view.js"></script>
+<script>
+const tg = web(SISTERS.telegram);
+if (tg) { const a = document.getElementById('tgLink'); a.href = tg; a.hidden = false; document.getElementById('tgSoon').hidden = true; }
+const shares = SISTERS.shares.filter(shareHref);
+groups(document.getElementById('list'), shares, 'science',
+  s => row(shareHref(s), s.title, s.sister, s.file ? 'PDF' : kind(web(s.url))), 'لم تُضف بحوث بعد. هكذا ستظهر عند إضافتها:', [
+  ['مثال: عنوان بحث في التجويد', 'اسم الأخت', 'PDF'],
+  ['مثال: عنوان بحث في التفسير', 'اسم الأخت', 'PDF']]);
+</script>
+</body>
+</html>

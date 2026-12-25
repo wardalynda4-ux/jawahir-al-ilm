@@ -1,0 +1,32 @@
+// فيديوهات الحروف الساكنة على Google Drive: الحرف ← معرّف الملف.
+// تعمل بالإنترنت فقط، ويجب أن يكون الملف مشاركاً بـ«كل من لديه الرابط».
+const TJW_SUKUN_VIDEOS = {
+  'ء': '1zKmOkqzrO8ybOr0V2SJ3uHbaYwTpgwK9',
+  'ب': '17N4bMppbTbndfnBAm61YNC8N_knw1YZe',
+  'ت': '1JXTqgSKBTHpSX78nxfy_fFZbMCetvYat',
+  'ث': '1AvAZTRY-hlWvavE1EqN0AXGF9ji8i9Mo',
+  'ج': '1LGQZFwSzVWC0WeJotMTpA3QqatMypGNs',
+  'ح': '1vGfhbD8H_flD6UAM4GQL_72piTkStJLG',
+  'خ': '17OUob9Sgb0zPXtI9iX8cCY8P1GYBd9kd',
+  'د': '1K6oIDeowVL5-f4u-oSZUGlea0sYGBgEz',
+  'ذ': '1w95ydXpHZPMkYw8HPsnsorvEgWk--W-A',
+  'ر': '13twXxtrK3Vr_VQtB9GKhHg8GxK8BPVXk',
+  'ز': '1LtICHufrQ2NzlmQOi5tZ0udrdtJdr3tI',
+  'س': '1RaGBashUgaUuukgONoQ4mk8tiEy2Q4g6',
+  'ش': '1t6ELpdfLt1MinEjOHMFGpkCQR2TCv27T',
+  'ص': '1Pm0fqJ7-usbo5MK-bxJQfTWrsESPdKB1',
+  'ض': '1NffzXWGQZ3dEJTbgQXcHBgy1HxbznuY1',
+  'ط': '1YN0pN7teQwbCGfvcT1etVgrnX7HRUhh0',
+  'ظ': '16kLXiXwBi5N2WqPZ3z5t5el63r6Tv_Nl',
+  'ع': '1AD_hSgtnubliOwzG4Y-WkkqT2mcyNdfq',
+  'غ': '1WubWNJAWsZywzA5JIAd3pUbP_tpVpk8E',
+  'ف': '1dbeilqpPeZuM2NfrDrHqXbWd8A5e9cPW',
+  'ق': '1UFQOD4Gbrj_3B20hM5hih-aX3s75bHNs',
+  'ك': '1qXEJEv9eZT_nEVwdh1SLKCXTj4Dv08wK',
+  'ل': '15wCiSvvRkfKc25n6QAlbC587_vMQN8bi',
+  'م': '1-nVNka4onWSeI2qA4o2o3le1-jAZ3NKB',
+  'ن': '1U9hhgZ_TtHJnsEqvPHILt2V-pIBqYPAz',
+  'ه': '1RJrYbXg52e_ONbIb3V5tH2hJ12mWIRbv',
+  'و': '1uJwa6yKEA0OguprIRRxoYGvG2aywc1aA',
+  'ي': '1gCNrfOrcFlDIe-AJNzhWx31_fZti4H4q'
+};

@@ -1,0 +1,304 @@
+/* النحو — جواهر العلم · واجهة 2026-12-13 (وردي لؤلؤي + ذهبي + لمسات جواهر)
+   نفس نظام التجويد والوقف والرسم؛ أسماء الأصناف (class) كما هي لأن app.js لم يتغير */
+:root {
+  --bg: #fdf8f4;          /* أبيض كريمي */
+  --bg-pink: #fff0f3;     /* وردي فاتح جداً */
+  --rose: #d4789a;        /* وردي للزخرفة والحدود */
+  --rose-l: #e8a0b4;
+  --rose-d: #9e3f65;      /* وردي داكن للعناوين والأزرار */
+  --gold: #c9900a;
+  --gold-l: #e9c46a;
+  --gold-pale: #fbf0d4;
+  --card: #ffffff;
+  --text: #2d1a22;
+  --muted: #76616a;
+  --border: #f0dde3;
+  --radius: 14px;
+  /* أسماء قديمة */
+  --primary: var(--rose-d);
+  --accent: var(--gold);
+  --sage: var(--rose-d);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--bg); font-size: 16px; }
+body {
+  font-family: 'Amiri', 'Segoe UI', Tahoma, sans-serif;
+  background:
+    radial-gradient(circle at 100% 0, rgba(232,186,160,.18), transparent 40%),
+    radial-gradient(circle at 0 100%, rgba(233,196,106,.14), transparent 45%),
+    var(--bg);
+  background-attachment: fixed;
+  color: var(--text); direction: rtl; min-height: 100vh; max-width: 640px; margin: 0 auto;
+  font-size: 17px;
+}
+button { font-family: inherit; }
+
+/* ── بريق الجواهر ───────────────────────────────────────────────────────── */
+.gem { display: inline-block; width: 10px; height: 10px; transform: rotate(45deg); border-radius: 2px;
+  background: linear-gradient(135deg, #fff 0%, var(--gold-l) 35%, var(--gold) 60%, #fff6dc 100%);
+  box-shadow: 0 0 6px rgba(233,196,106,.9); }
+@keyframes twinkle { 0%,100% { opacity: .35; transform: rotate(45deg) scale(.8); } 50% { opacity: 1; transform: rotate(45deg) scale(1.15); } }
+
+/* ── الشريط العلوي ───────────────────────────────────────────────────────── */
+.topbar { background: linear-gradient(180deg, #fff 0%, var(--bg-pink) 100%); padding: 10px 14px; min-height: 66px;
+  display: flex; align-items: center; gap: 10px; position: sticky; top: 0; z-index: 100;
+  border-bottom: 1.5px solid var(--gold-l); box-shadow: 0 2px 10px rgba(158,98,63,.08); }
+.topbar-text { flex: 1; min-width: 0; }
+.topbar-title { font-family: "Aref Ruqaa", "Amiri", serif; font-size: 1.4rem; font-weight: 700; color: var(--rose-d); line-height: 1.5;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.topbar .subtitle { font-size: .8rem; color: var(--gold); display: flex; align-items: center; gap: 6px; font-weight: 700; }
+.topbar .subtitle .gem { width: 7px; height: 7px; }
+.brand-gem { width: 44px; height: 44px; flex-shrink: 0; filter: drop-shadow(0 2px 4px rgba(201,144,10,.35)); }
+.btn-back { display: none; flex-shrink: 0; width: 38px; height: 38px; border-radius: 50%;
+  background: var(--card); border: 1.5px solid var(--gold-l); color: var(--rose-d);
+  font-size: 1.2rem; font-weight: 700; cursor: pointer; box-shadow: 0 1px 4px rgba(158,98,63,.15); }
+.btn-back.visible { display: flex; align-items: center; justify-content: center; }
+.btn-back:hover { background: var(--bg-pink); }
+
+/* ── الشاشات ─────────────────────────────────────────────────────────────── */
+.screen { display: none; padding: 16px; }
+.screen.active { display: block; }
+
+/* رؤوس مع بريق جواهر في الزوايا */
+.hero, .list-hero, .lesson-header {
+  background: linear-gradient(135deg, #fff 0%, var(--bg-pink) 55%, #fdede3 100%);
+  border: 1.5px solid var(--gold-l); border-radius: var(--radius);
+  box-shadow: 0 4px 14px rgba(201,144,10,.12), inset 0 0 0 4px rgba(255,255,255,.6);
+  position: relative; overflow: hidden;
+}
+.hero::before, .list-hero::before, .lesson-header::before,
+.hero::after, .list-hero::after, .lesson-header::after {
+  content: ""; position: absolute; width: 10px; height: 10px; transform: rotate(45deg); border-radius: 2px; pointer-events: none;
+  background: linear-gradient(135deg, #fff, var(--gold-l) 45%, var(--gold)); box-shadow: 0 0 8px 1px rgba(233,196,106,.85);
+  animation: twinkle 3.2s ease-in-out infinite;
+}
+.hero::before, .list-hero::before, .lesson-header::before { top: 10px; left: 12px; }
+.hero::after, .list-hero::after, .lesson-header::after { bottom: 10px; right: 12px; width: 7px; height: 7px; animation-delay: 1.6s;
+  background: linear-gradient(135deg, #fff, var(--rose-l) 45%, var(--rose)); box-shadow: 0 0 8px 1px rgba(212,154,120,.7); }
+@media (prefers-reduced-motion: reduce) {
+  .hero::before, .list-hero::before, .lesson-header::before,
+  .hero::after, .list-hero::after, .lesson-header::after { animation: none; opacity: .85; }
+}
+
+/* ── الرئيسية ───────────────────────────────────────────────────────────── */
+.hero { text-align: center; padding: 22px 16px 20px; }
+.hero-icon { width: 58px; height: 58px; margin: 0 auto 8px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: "Aref Ruqaa", "Amiri", serif; font-size: 2rem; font-weight: 700; color: var(--rose-d);
+  background: radial-gradient(circle at 35% 30%, #fff, var(--gold-pale) 60%, #f6dea0);
+  border: 2px solid var(--gold-l); box-shadow: 0 3px 10px rgba(201,144,10,.25); }
+.hero h2 { font-family: "Aref Ruqaa", "Amiri", serif; font-size: 1.9rem; font-weight: 700; color: var(--rose-d); line-height: 1.4; }
+.hero p { font-size: .95rem; color: var(--muted); margin-top: 4px; line-height: 1.6; }
+
+.level-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+.level-card { background: var(--card); border-radius: var(--radius); padding: 18px 12px 16px; text-align: center; cursor: pointer;
+  border: 1.5px solid var(--border); box-shadow: 0 2px 8px rgba(158,98,63,.08);
+  transition: transform .15s, box-shadow .15s, border-color .15s; position: relative; }
+.level-card:hover { transform: translateY(-3px); border-color: var(--gold-l); box-shadow: 0 6px 18px rgba(158,98,63,.16); }
+.level-card .badge { display: inline-block; font-size: .8rem; border-radius: 999px; padding: 3px 12px; margin-bottom: 10px; font-weight: 700; }
+.level-card.l1 .badge { background: linear-gradient(135deg, var(--rose-d), #c2835f); color: #fff; border: 1px solid var(--gold-l); }
+.level-card.l2 .badge { background: linear-gradient(135deg, var(--gold-l), var(--gold)); color: #3a2600; border: 1px solid var(--gold); }
+.level-card.l1 { border-top: 4px solid var(--rose); }
+.level-card.l2 { border-top: 4px solid var(--gold-l); }
+.level-card h3 { font-size: 1.12rem; font-weight: 700; color: var(--rose-d); line-height: 1.4; }
+.level-card .author { font-size: .85rem; color: var(--text); margin-top: 2px; }
+.level-card p { font-size: .8rem; color: var(--muted); margin-top: 6px; }
+.level-card .count { display: inline-block; font-size: .8rem; color: #7a5600; background: var(--gold-pale); border: 1px solid #f3dfa6;
+  border-radius: 999px; padding: 2px 10px; margin-top: 10px; font-weight: 700; }
+
+/* ── قائمة الدروس ───────────────────────────────────────────────────────── */
+.list-hero { padding: 16px 16px 14px; margin-bottom: 14px; text-align: center; }
+.level-title { font-family: "Aref Ruqaa", "Amiri", serif; font-size: 1.35rem; font-weight: 700; color: var(--rose-d); line-height: 1.5; }
+.level-subtitle { font-size: .88rem; color: var(--gold); font-weight: 700; margin: 2px 0 10px; }
+.progress-bar-wrap { background: #fff; border: 1px solid var(--border); border-radius: 6px; height: 8px; overflow: hidden; }
+.progress-bar-fill { height: 100%; border-radius: 6px; background: linear-gradient(90deg, var(--rose), var(--gold-l), var(--gold)); transition: width .4s; }
+
+.lesson-list { display: flex; flex-direction: column; gap: 8px; }
+.part-header { font-size: .92rem; font-weight: 700; color: var(--gold); padding: 12px 4px 4px; margin-top: 6px;
+  display: flex; align-items: center; gap: 8px; }
+.part-header::before { content: ""; width: 8px; height: 8px; transform: rotate(45deg); flex-shrink: 0; border-radius: 1px;
+  background: linear-gradient(135deg, #fff, var(--gold-l) 45%, var(--gold)); }
+.part-header::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--gold-l)); }
+.part-header:first-child { margin-top: 0; padding-top: 0; }
+
+.lesson-item { background: var(--card); border-radius: var(--radius); padding: 12px 14px; cursor: pointer;
+  display: flex; align-items: center; gap: 12px; border: 1.5px solid var(--border);
+  transition: border-color .2s, box-shadow .2s; }
+.lesson-item:hover { border-color: var(--rose-l); box-shadow: 0 2px 8px rgba(158,98,63,.1); }
+.lesson-item.done { background: linear-gradient(135deg, #fff, var(--bg-pink)); }
+.lesson-item .num { min-width: 38px; height: 32px; border-radius: 9px; background: var(--bg-pink); color: var(--rose-d);
+  border: 1px solid var(--rose-l); display: flex; align-items: center; justify-content: center; font-size: .88rem; font-weight: 700; }
+.lesson-item.done .num { background: linear-gradient(135deg, var(--gold-l), var(--gold)); color: #3a2600; border-color: var(--gold); }
+.lesson-item .info { flex: 1; min-width: 0; }
+.lesson-item .title { font-size: .98rem; font-weight: 700; line-height: 1.5; }
+.lesson-item .meta { font-size: .78rem; color: var(--muted); margin-top: 1px; }
+.lesson-item .check { font-size: 1.05rem; color: var(--rose-d); font-weight: 700; }
+
+/* ── عرض الدرس ──────────────────────────────────────────────────────────── */
+.lesson-header { padding: 16px 16px 14px; margin-bottom: 14px; text-align: center; }
+.lesson-header .part-label { font-size: .85rem; color: var(--gold); font-weight: 700; margin-bottom: 2px; }
+.lesson-header h2 { font-family: "Aref Ruqaa", "Amiri", serif; font-size: 1.4rem; font-weight: 700; color: var(--rose-d); line-height: 1.5; }
+.lesson-header .pages { font-size: .8rem; color: var(--muted); margin-top: 2px; }
+
+/* المتن */
+.matn-box { position: relative; background: linear-gradient(135deg, #fffdf6, var(--gold-pale)); color: var(--text);
+  border: 1.5px solid var(--gold-l); border-radius: var(--radius); padding: 26px 18px 16px; margin-bottom: 16px;
+  font-size: 1.2rem; line-height: 2; text-align: center; font-weight: 700; box-shadow: 0 2px 10px rgba(201,144,10,.12); }
+.matn-box::before { content: "المتن"; position: absolute; top: -1px; right: 50%; transform: translateX(50%);
+  background: linear-gradient(135deg, var(--rose-d), #c2835f); color: #fff; font-size: .75rem; font-weight: 700;
+  padding: 1px 14px; border-radius: 0 0 10px 10px; border: 1px solid var(--gold-l); border-top: none; }
+
+.content-block { background: var(--card); border-radius: var(--radius); padding: 13px 15px; margin-bottom: 10px;
+  border: 1px solid var(--border); border-right: 4px solid var(--rose); box-shadow: 0 2px 8px rgba(158,98,63,.06);
+  font-size: 1.02rem; line-height: 1.95; }
+.l2-para { background: var(--card); border-radius: 10px; padding: 12px 15px; margin-bottom: 10px;
+  border: 1px solid var(--border); border-right: 3px solid var(--gold-l);
+  font-size: 1rem; line-height: 2; white-space: pre-line; }
+.ref-block { font-size: .82rem; line-height: 1.6; color: var(--muted); background: var(--bg-pink); border: 1px solid var(--border);
+  border-radius: 10px; padding: 8px 12px; margin: 12px 0; text-align: center; }
+
+/* ── الأسئلة ────────────────────────────────────────────────────────────── */
+.quiz-section { margin-top: 20px; }
+.quiz-section h3 { font-size: 1.1rem; font-weight: 700; color: var(--rose-d); margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+.quiz-section h3::before { content: ""; width: 9px; height: 9px; transform: rotate(45deg); border-radius: 1px;
+  background: linear-gradient(135deg, #fff, var(--gold-l) 45%, var(--gold)); }
+.quiz-card { background: var(--card); border-radius: var(--radius); padding: 14px; margin-bottom: 12px;
+  border: 1px solid var(--border); box-shadow: 0 2px 8px rgba(158,98,63,.06); }
+.quiz-card .q { font-size: 1rem; font-weight: 700; margin-bottom: 10px; line-height: 1.7; }
+.quiz-opts { display: flex; flex-direction: column; gap: 7px; }
+.quiz-opt { background: var(--bg); border: 1.5px solid var(--border); border-radius: 10px; padding: 9px 13px; cursor: pointer;
+  font-size: .97rem; text-align: right; line-height: 1.6; transition: background .15s, border-color .15s; }
+.quiz-opt:hover { background: var(--bg-pink); border-color: var(--rose-l); }
+.quiz-opt.correct { background: #fbf0d4; border-color: var(--gold); color: #5e4100; font-weight: 700; }
+.quiz-opt.correct::before { content: "✓ "; color: var(--gold); }
+.quiz-opt.wrong { background: #fbece4; border-color: var(--rose); color: #7c4525; }
+.quiz-opt.wrong::before { content: "✗ "; }
+.quiz-opt.disabled { cursor: default; }
+.quiz-opt.disabled:not(.correct):not(.wrong):hover { background: var(--bg); border-color: var(--border); }
+
+/* زر الإتمام */
+.done-btn { display: block; width: 100%; margin: 20px 0 10px; padding: 13px; border-radius: var(--radius);
+  background: linear-gradient(135deg, var(--rose-d), #c2835f); color: #fff; border: 1.5px solid var(--gold-l);
+  font-size: 1.05rem; font-weight: 700; cursor: pointer; box-shadow: 0 3px 10px rgba(158,98,63,.25); transition: all .2s; }
+.done-btn:hover { opacity: .92; }
+.done-btn.already { background: var(--bg-pink); color: var(--rose-d); border-color: var(--rose-l); box-shadow: none; }
+
+@media (max-width: 380px) {
+  .level-cards { grid-template-columns: 1fr; }
+  .topbar-title { font-size: 1.25rem; }
+}
+
+/* ── موسوعة الإشكالات النحوية (2026-12-25) · الألوان كلها من المتغيرات ─────── */
+.level-card.enc { grid-column: 1 / -1; border-top: 4px solid var(--gold); }
+.level-card.enc .badge { background: var(--gold-pale); color: var(--text); border: 1px solid var(--gold-l); }
+.level-card.enc:focus-visible, .enc-head:focus-visible, .enc-cat:focus-visible, .enc-chip:focus-visible { outline: 3px solid var(--rose-d); outline-offset: 2px; }
+.ency-q { width: 100%; min-height: 46px; padding: 8px 16px; font: 700 1.02rem 'Amiri', serif; color: var(--text); direction: rtl;
+  background: var(--card); border: 1.5px solid var(--gold-l); border-radius: 999px; outline: none; position: relative; z-index: 1; }
+.ency-q:focus { border-color: var(--rose-d); box-shadow: 0 0 0 3px var(--bg-pink); }
+.ency-q::placeholder { color: var(--muted); font-weight: 400; }
+.ency-cats { display: flex; flex-wrap: wrap; gap: 7px; }
+.enc-cat { min-height: 38px; padding: 4px 13px; font-size: .92rem; font-weight: 700; color: var(--rose-d); background: var(--card);
+  border: 1.5px solid var(--border); border-radius: 999px; cursor: pointer; }
+.enc-cat.on { background: var(--rose-d); color: var(--card); border-color: var(--gold-l); }
+.ency-status { font-size: .95rem; color: var(--muted); line-height: 1.7; margin: 8px 4px; }
+.ency-status:empty { display: none; }
+.ency-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+.enc-item { background: var(--card); border: 1.5px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.enc-item.open { border-color: var(--gold-l); }
+.enc-head { width: 100%; display: flex; align-items: center; gap: 10px; padding: 11px 14px; background: none; border: 0; cursor: pointer; text-align: right; color: var(--text); }
+.enc-info { flex: 1; min-width: 0; }
+.enc-t, .enc-q { display: block; }
+.enc-t { font-size: 1.06rem; font-weight: 700; color: var(--rose-d); line-height: 1.6; }
+.enc-q { font-size: .92rem; color: var(--muted); line-height: 1.6; }
+.enc-arrow { width: 9px; height: 9px; flex: none; margin-left: 4px; border: solid var(--gold); border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .2s; }
+.enc-item.open .enc-arrow { transform: rotate(-135deg); }
+.enc-body { padding: 0 14px 14px; font-size: 1.02rem; line-height: 1.9; }
+.enc-sec { padding-top: 10px; margin-top: 8px; border-top: 1px solid var(--border); }
+.enc-sec h4 { font-size: .95rem; color: var(--gold); line-height: 1.6; }
+.enc-sec p { white-space: pre-line; }
+.enc-body .ex, .mm .ex { color: var(--rose-d); font-weight: 700; }
+.enc-sentence { margin: 4px 0 8px; padding: 8px 12px; font-size: 1.25rem; font-weight: 700; text-align: center; background: var(--gold-pale); border: 1px solid var(--gold-l); border-radius: 10px; }
+.enc-irab { display: grid; grid-template-columns: minmax(72px, auto) 1fr; font-size: .98rem; line-height: 1.75; }
+.enc-irab dt, .enc-irab dd { padding: 6px 0; border-bottom: 1px solid var(--border); }
+.enc-irab dt { padding-left: 12px; font-weight: 700; color: var(--rose-d); max-width: 130px; }
+.enc-irab dt:last-of-type, .enc-irab dd:last-of-type { border-bottom: 0; }
+.enc-irab + p, .enc-case + p { margin-top: 8px; }
+.enc-hint { font-size: .9rem; opacity: .8; }
+.enc-case { margin-top: 10px; }
+.enc-case summary { position: relative; cursor: pointer; list-style: none; }
+.enc-case summary::-webkit-details-marker { display: none; }
+.enc-case-label { display: block; padding-left: 26px; font-weight: 700; color: var(--rose-d); }
+.enc-case summary::after { content: '▾'; position: absolute; top: 0; left: 6px; color: var(--rose-d); transition: transform .2s; }
+.enc-case[open] summary::after { transform: rotate(180deg); }
+.enc-case .enc-sentence { display: block; }
+.enc-mis ul { padding-right: 20px; }
+.enc-mis li { margin-bottom: 4px; }
+.enc-src { display: inline-block; margin-right: 6px; padding: 0 9px; font-size: .78rem; line-height: 1.7; color: var(--text); background: var(--gold-pale); border: 1px solid var(--gold-l); border-radius: 999px; }
+.enc-ref p { font-size: .92rem; color: var(--muted); }
+.enc-links { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 4px; }
+.enc-chip { min-height: 38px; padding: 5px 13px; font-size: .93rem; font-weight: 700; line-height: 1.5; text-align: right; color: var(--rose-d); background: var(--bg-pink);
+  border: 1px solid var(--rose-l); border-radius: 12px; cursor: pointer; }
+.enc-chip:hover { border-color: var(--gold); }
+.lesson-cards { margin-top: 20px; }
+
+/* ── الخريطة الذهنية للدرس ───────────────────────────────────────────────── */
+.mm-card { position: relative; margin-bottom: 16px; padding: 34px 12px 12px; background: var(--card); border: 1.5px solid var(--gold-l); border-radius: var(--radius); }
+.mm-label { position: absolute; top: -1px; right: 50%; transform: translateX(50%); padding: 1px 14px; font-size: .8rem; font-weight: 700; white-space: nowrap;
+  color: var(--text); background: var(--gold-l); border-radius: 0 0 10px 10px; }
+.mm { position: relative; }
+.mm > svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.mm path { fill: none; stroke-linecap: round; }
+.mm .mm-l1 { stroke: var(--gold-l); stroke-width: 2.5; }
+.mm .mm-l2 { stroke: var(--rose-l); stroke-width: 1.5; }
+.mm .mm-l2.t-c { stroke: var(--gold); }
+.mm .mm-l2.t-x { stroke: var(--rose-d); stroke-dasharray: 3 4; }
+.mm-root { position: relative; width: fit-content; max-width: 85%; margin: 0 auto 26px; padding: 6px 24px; text-align: center; font-family: "Aref Ruqaa", "Amiri", serif; font-size: 1.35rem; font-weight: 700; line-height: 1.6;
+  color: var(--card); background: var(--rose-d); border: 2px solid var(--gold-l); border-radius: 999px; }
+.mm-cols { display: grid; grid-template-columns: 1fr; gap: 16px 14px; }
+.mm-col { display: flex; flex-direction: column; gap: 16px; padding-right: 24px; min-width: 0; }
+.mm-node { position: relative; width: fit-content; max-width: 100%; padding: 3px 14px; font-size: 1.03rem; font-weight: 700; line-height: 1.7; border-radius: 12px; border: 1.5px solid transparent; }
+.mm .t-r .mm-node, .mm-legend .t-r::before { background: var(--rose-d); color: var(--card); border-color: var(--rose-d); }
+.mm .t-c .mm-node, .mm-legend .t-c::before { background: var(--gold-l); color: var(--text); border-color: var(--gold); }
+.mm .t-x .mm-node, .mm-legend .t-x::before { background: var(--card); color: var(--rose-d); border: 1.5px dashed var(--rose-d); }
+.mm .t-e .mm-node, .mm-legend .t-e::before { background: var(--bg-pink); color: var(--rose-d); border-color: var(--rose-l); }
+.mm-leaves { list-style: none; padding: 7px 34px 0 0; }
+.mm-leaves li { font-size: 1rem; line-height: 1.75; padding: 2px 6px 2px 0; }
+.mm-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; margin-top: 16px; padding-top: 8px; border-top: 1px solid var(--border); font-size: .85rem; color: var(--muted); }
+.mm-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.mm-legend span::before { content: ""; width: 14px; height: 14px; border-radius: 5px; border: 1.5px solid; }
+.mm-ref { margin-top: 4px; font-size: .85rem; text-align: center; color: var(--muted); }
+@media (min-width: 560px) { .mm-cols:has(.mm-col + .mm-col) { grid-template-columns: 1fr 1fr; } }
+
+/* ── بطاقات المستوى الثاني «ثبّتي الدرس» ─────────────────────────────────── */
+.rv-jump { display: block; margin: 0 auto 16px; padding: 8px 22px; min-height: 44px; font-size: 1rem; font-weight: 700; color: var(--rose-d); background: var(--gold-pale);
+  border: 1.5px solid var(--gold-l); border-radius: 999px; cursor: pointer; }
+.rv { margin-top: 26px; scroll-margin-top: 88px; }
+.rv-title { margin-bottom: 12px; text-align: center; font-size: 1.35rem; font-weight: 700; color: var(--rose-d); }
+.rv-tabs { display: flex; gap: 6px; margin-bottom: 14px; }
+.rv-tab { flex: 1 1 0; min-width: 0; min-height: 60px; padding: 6px 4px; font-size: 1rem; font-weight: 700; line-height: 1.5; color: var(--rose-d); background: var(--card);
+  border: 1.5px solid var(--rose-l); border-radius: 12px; cursor: pointer; }
+.rv-tab small { display: block; font-size: .85rem; font-weight: 400; }
+.rv-tab[aria-pressed="true"] { color: var(--card); background: var(--rose-d); border-color: var(--gold-l); }
+.rv-status { margin-bottom: 8px; text-align: center; font-size: .92rem; color: var(--muted); }
+.rv-card { display: flex; flex-direction: column; justify-content: center; min-height: 190px; padding: 18px 16px; background: var(--card); border: 1.5px solid var(--gold-l);
+  border-radius: 18px; box-shadow: 0 4px 14px var(--j-shadow-s); cursor: pointer; }
+.rv-card.open, .rv-end { cursor: default; }
+.rv-kind { margin-bottom: 8px; text-align: center; font-size: .92rem; color: var(--gold); font-weight: 700; }
+.rv-front { text-align: center; font-size: 1.25rem; font-weight: 700; line-height: 1.9; text-wrap: balance; }
+.rv-back { margin-top: 14px; padding-top: 14px; border-top: 1.5px dashed var(--gold-l); font-size: 1.08rem; line-height: 1.9; animation: rv-in .25s ease-out; }
+.rv-back:not(.rv-irab) { text-align: center; }
+.rv-row { display: grid; grid-template-columns: minmax(64px, 28%) 1fr; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--border); }
+.rv-row:last-child { border-bottom: 0; }
+.rv-row b { color: var(--rose-d); overflow-wrap: anywhere; }
+.rv-note { padding: 7px 0; color: var(--muted); }
+.rv-actions { display: flex; gap: 8px; margin-top: 12px; }
+.rv-btn { flex: 1; min-height: 48px; padding: 8px 12px; font-size: 1.05rem; font-weight: 700; color: var(--card); background: var(--rose-d); border: 1.5px solid var(--gold-l); border-radius: 12px; cursor: pointer; }
+.rv-btn.ghost { color: var(--rose-d); background: var(--card); border-color: var(--rose-l); }
+.rv button.quiz-opt { width: 100%; min-height: 44px; text-align: right; color: var(--text); font-size: 1rem; line-height: 1.7; }
+.rv .quiz-card .q { font-size: 1.08rem; }
+.rv-why { margin-top: 10px; padding: 8px 12px; font-size: 1rem; line-height: 1.8; background: var(--bg-pink); border-radius: 10px; }
+.rv-quiz > .rv-status { font-size: 1.15rem; font-weight: 700; color: var(--rose-d); }
+.rv-src { margin-top: 12px; text-align: center; font-size: .85rem; color: var(--muted); }
+.rv-jump:focus-visible, .rv-tab:focus-visible, .rv-btn:focus-visible, .rv button.quiz-opt:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+@keyframes rv-in { from { opacity: 0; transform: translateY(-6px); } }
+@media (prefers-reduced-motion: reduce) { .rv-back { animation: none; } }
