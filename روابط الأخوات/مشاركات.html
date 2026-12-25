@@ -21,9 +21,7 @@ const tg = web(SISTERS.telegram);
 if (tg) { const a = document.getElementById('tgLink'); a.href = tg; a.hidden = false; document.getElementById('tgSoon').hidden = true; }
 const shares = SISTERS.shares.filter(shareHref);
 groups(document.getElementById('list'), shares, 'science',
-  s => row(shareHref(s), s.title, s.sister, s.file ? 'PDF' : kind(web(s.url))), 'لم تُضف بحوث بعد. هكذا ستظهر عند إضافتها:', [
-  ['مثال: عنوان بحث في التجويد', 'اسم الأخت', 'PDF'],
-  ['مثال: عنوان بحث في التفسير', 'اسم الأخت', 'PDF']]);
+  s => row(shareHref(s), s.title, s.sister, s.file ? 'PDF' : kind(web(s.url))), 'لم تُضف بحوث بعد.');
 </script>
 </body>
 </html>

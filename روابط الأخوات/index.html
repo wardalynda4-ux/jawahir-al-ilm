@@ -16,10 +16,7 @@
 <script src="view.js"></script>
 <script>
 groups(document.getElementById('list'), SISTERS.links.filter(l => web(l.url)), 'group',
-  l => row(web(l.url), l.title, l.note, kind(web(l.url))), 'لم تُضف روابط بعد. هكذا ستظهر عند إضافتها:', [
-  ['مثال: مجموعة المتابعة اليومية', 'وصف قصير للمجموعة', 'واتساب'],
-  ['مثال: قناة الدروس', 'وصف قصير للقناة', 'يوتيوب'],
-  ['مثال: موقع مفيد', 'وصف قصير للموقع', 'رابط']]);
+  l => row(web(l.url), l.title, l.note, kind(web(l.url))), 'لم تُضف روابط بعد.');
 </script>
 </body>
 </html>
